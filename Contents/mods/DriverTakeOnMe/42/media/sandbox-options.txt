@@ -1,0 +1,19 @@
+VERSION = 1,
+
+option DriverTakeOnMe.Correct
+{
+	type = boolean,
+	default = true,
+	page = DriverTakeOnMe,
+	translation = DriverTakeOnMe_Correct,
+}
+
+option DriverTakeOnMe.IntervalSeconds
+{
+	type = integer,
+	min = 10,
+	max = 3600,
+	default = 120,
+	page = DriverTakeOnMe,
+	translation = DriverTakeOnMe_IntervalSeconds,
+}

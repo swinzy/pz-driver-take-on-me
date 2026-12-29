@@ -1,0 +1,8 @@
+name=Driver Take On Me
+id=DriverTakeOnMe
+description=Cars driven by others no longer stand still or jump: measures and corrects the clocks of the players' games. The server and every player need it.
+author=Stephen Zhang
+poster=poster.png
+icon=icon.png
+modversion=0.1.0
+versionMin=42.23.0

@@ -1,0 +1,7 @@
+{
+    "Sandbox_DriverTakeOnMe": "Driver Take On Me",
+    "Sandbox_DriverTakeOnMe_Correct": "Correct the clocks",
+    "Sandbox_DriverTakeOnMe_Correct_tooltip": "Off: the clocks are only measured and logged.",
+    "Sandbox_DriverTakeOnMe_IntervalSeconds": "Measuring interval (seconds)",
+    "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "How often each player's clock is measured."
+}
