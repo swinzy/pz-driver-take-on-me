@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Driver, Take On Me" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866263836"><img src="https://img.shields.io/badge/Steam_Workshop-Subscribe-2a475e?style=for-the-badge" alt="Steam Workshop: Subscribe"></a>
+</p>
+
 ## Cars driven by others no longer stand still or jump
 
 A mod for Project Zomboid (Build 42.23.0) multiplayer. On some servers a few players see a car stand still and then jump, while
@@ -59,3 +63,9 @@ The `proof_` tests show the game's bug without the mod.
 
 ## Licence
 MIT, except for the pictures: see [LICENSE](LICENSE) and [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
+
+---
+
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866263836)
+- Workshop ID: `3866263836`
+- Mod ID: `DriverTakeOnMe`

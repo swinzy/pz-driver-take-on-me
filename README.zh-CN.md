@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Driver, Take On Me" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866263836"><img src="https://img.shields.io/badge/Steam_%E5%88%9B%E6%84%8F%E5%B7%A5%E5%9D%8A-%E8%AE%A2%E9%98%85-2a475e?style=for-the-badge" alt="Steam 创意工坊: 订阅"></a>
+</p>
+
 ## 别人开的车不再站住不动或乱跳
 
 Project Zomboid（Build 42.23.0）多人游戏模组。在有些服务器上，个别玩家会看到车停住不动，然后突然跳走，而其他人看到车在正常行驶。原因可能是玩家游戏里的时钟不准：这个模组会测量并校正时钟。
@@ -51,3 +55,9 @@ Project Zomboid（Build 42.23.0）多人游戏模组。在有些服务器上，�
 
 ## 许可证
 MIT，图片除外：见 [LICENSE](LICENSE) 和 [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md)。
+
+---
+
+- [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3866263836)
+- 创意工坊 ID：`3866263836`
+- 模组 ID：`DriverTakeOnMe`
