@@ -85,6 +85,7 @@ end
 local function settings(on, isOn)
 	return { on = on, name = "settings " .. on, run = function()
 		SandboxVars.DriverTakeOnMe.IntervalSeconds = 10
+		SandboxVars.DriverTakeOnMe.StableIntervalSeconds = 10
 		SandboxVars.DriverTakeOnMe.Correct = isOn
 	end }
 end

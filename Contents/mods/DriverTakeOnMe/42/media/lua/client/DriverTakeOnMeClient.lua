@@ -7,7 +7,8 @@
 local MOD_ID = "DriverTakeOnMe"
 local NS_PER_MS = 1000000
 
-local SAMPLES = 5
+-- The server's game writes a line to its cmd.txt for each request and each report, so there are few of them.
+local SAMPLES = 3
 local SAMPLE_INTERVAL = 250
 local ANSWER_TIMEOUT = 3000
 -- The first measurement comes soon after joining, to tell a bad start from drift.
@@ -15,6 +16,8 @@ local FIRST_DELAY = 5000
 -- A difference is corrected only if a second measurement finds it too.
 local CONFIRM_DELAY = 5000
 local CONFIRM_TOLERANCE = 50
+-- After so many measurements in a row without a difference the clock counts as stable and is measured less often.
+local STABLE_COUNT = 5
 
 -- Smaller differences do no harm and are left alone.
 local MIN_DIFFERENCE = 50
@@ -27,6 +30,7 @@ local MOVING_KMH = 1
 
 local nextMeasurement -- when the next one starts; nil while one is running
 local samples -- the running measurement
+local goodInARow = 0 -- measurements without a difference since joining, or since the last one with a difference
 local previous -- the difference found last, if it has to be confirmed
 local sampleId = 0
 local remaining = 0 -- what is still to be corrected
@@ -81,6 +85,12 @@ local function correct(now)
     end
 end
 
+local function interval()
+    local options = SandboxVars.DriverTakeOnMe
+    if goodInARow < STABLE_COUNT then return options.IntervalSeconds * 1000 end
+    return math.max(options.IntervalSeconds, options.StableIntervalSeconds) * 1000
+end
+
 local function finishMeasurement(now)
     local best
     for _, sample in pairs(samples.answered) do
@@ -88,7 +98,7 @@ local function finishMeasurement(now)
     end
     local count = samples.count
     samples = nil
-    nextMeasurement = now + SandboxVars.DriverTakeOnMe.IntervalSeconds * 1000
+    nextMeasurement = now + interval()
     if not best then return end
 
     sendClientCommand(MOD_ID, "report", {
@@ -98,6 +108,8 @@ local function finishMeasurement(now)
 
     -- The real difference is within half a round trip of the measured one.
     local isOff = math.abs(best.difference) > MIN_DIFFERENCE + best.rtt / 2
+    goodInARow = isOff and 0 or goodInARow + 1
+    nextMeasurement = now + interval()
     if not SandboxVars.DriverTakeOnMe.Correct or not isOff then
         previous = nil
     elseif previous and math.abs(previous - best.difference) <= CONFIRM_TOLERANCE then

@@ -4,5 +4,5 @@ description=Cars driven by others no longer stand still or jump: measures and co
 author=Stephen Zhang
 poster=poster.png
 icon=icon.png
-modversion=0.1.0
+modversion=0.2.0
 versionMin=42.23.0

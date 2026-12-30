@@ -17,3 +17,13 @@ option DriverTakeOnMe.IntervalSeconds
 	page = DriverTakeOnMe,
 	translation = DriverTakeOnMe_IntervalSeconds,
 }
+
+option DriverTakeOnMe.StableIntervalSeconds
+{
+	type = integer,
+	min = 10,
+	max = 3600,
+	default = 900,
+	page = DriverTakeOnMe,
+	translation = DriverTakeOnMe_StableIntervalSeconds,
+}

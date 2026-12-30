@@ -3,5 +3,7 @@
     "Sandbox_DriverTakeOnMe_Correct": "校正时钟",
     "Sandbox_DriverTakeOnMe_Correct_tooltip": "关闭时只测量并记录，不校正。",
     "Sandbox_DriverTakeOnMe_IntervalSeconds": "测量间隔（秒）",
-    "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "每隔多久测量一次每位玩家的时钟。"
+    "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "玩家刚加入时，以及时钟不准时，每隔多久测量一次。",
+    "Sandbox_DriverTakeOnMe_StableIntervalSeconds": "时钟稳定时的间隔（秒）",
+    "Sandbox_DriverTakeOnMe_StableIntervalSeconds_tooltip": "时钟连续一段时间准确后，每隔多久测量一次。"
 }

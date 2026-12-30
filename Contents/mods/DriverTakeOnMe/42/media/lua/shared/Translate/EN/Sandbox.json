@@ -3,5 +3,7 @@
     "Sandbox_DriverTakeOnMe_Correct": "Correct the clocks",
     "Sandbox_DriverTakeOnMe_Correct_tooltip": "Off: the clocks are only measured and logged.",
     "Sandbox_DriverTakeOnMe_IntervalSeconds": "Measuring interval (seconds)",
-    "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "How often each player's clock is measured."
+    "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "How often a player's clock is measured after joining, and while it is wrong.",
+    "Sandbox_DriverTakeOnMe_StableIntervalSeconds": "Interval for stable clocks (seconds)",
+    "Sandbox_DriverTakeOnMe_StableIntervalSeconds_tooltip": "How often a clock is measured once it has been right for a while."
 }

@@ -47,12 +47,14 @@ A slower connection uses up part of the margin.
 | Sandbox option | Default | |
 | --- | --- | --- |
 | Correct the clocks | on | Off: only measures and logs. |
-| Measuring interval (seconds) | 120 | The first measurement comes 5 seconds after joining. |
+| Measuring interval (seconds) | 120 | After joining, and while a clock is wrong. The first measurement comes 5 seconds after joining. |
+| Interval for stable clocks (seconds) | 900 | After five measurements in a row without a difference. Never shorter than the interval above. |
 
 ## Good to know
 - The server and every player need the mod.
-- The game writes each request to the server's `cmd.txt`: 6 lines per player and measurement. To leave them out, add
-  `;-DriverTakeOnMe.*` to `ClientCommandFilter` in the server's settings.
+- A clock that goes wrong after it was stable is found at the next measurement, so by default within 15 minutes.
+- The game writes each request to the server's `cmd.txt`: 4 lines per player and measurement, so about 16 an hour for a stable
+  clock. To leave them out, add `;-DriverTakeOnMe.*` to `ClientCommandFilter` in the server's settings.
 - The correction uses `GameTime.setServerTimeShift`. The game keeps a flag from it until it is closed: its server clock then also
   runs outside of multiplayer. Joining a server still sets the clock as usual.
 - It works around a bug of the game, which is still there.

@@ -1,9 +1,10 @@
 # The log
 
-`Logs/<start of the server>_DriverTakeOnMe.txt` in the server's data folder, one line per measurement:
+`Logs/<start of the server>_DriverTakeOnMe.txt` in the server's data folder, one line per measurement. By default there is one every
+2 minutes after joining, and every 15 minutes after five in a row without a difference, until there is one again:
 
 ```
-[29-12-26 22:06:14.416] "name" minutes=1 clock=-4 uncorrected=-609 rtt=16 samples=5 fps=59 os=linux seat=driver correction=on.
+[29-12-26 22:06:14.416] "name" minutes=1 clock=-4 uncorrected=-609 rtt=16 samples=3 fps=59 os=linux seat=driver correction=on.
 ```
 
 | Entry | |
@@ -12,7 +13,7 @@
 | `clock` | the difference to the server's clock in ms; positive: the player's clock is ahead |
 | `uncorrected` | what the difference would be without this mod's corrections since joining |
 | `rtt` | the shortest round trip in ms; `clock` is right within half of it |
-| `samples` | how many of the 5 requests were answered |
+| `samples` | how many of the 3 requests were answered |
 | `fps` | the client's average frame rate |
 | `os` | `windows`, `linux` or `macos` |
 | `seat` | `driver`, `passenger` or `none` |
