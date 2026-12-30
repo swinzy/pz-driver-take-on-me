@@ -1,4 +1,4 @@
-# Driver Take On Me
+# [Bugfix] Driver, Take On Me
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="preview.png" alt="Driver Take On Me" width="240">
+  <img src="preview.png" alt="Driver, Take On Me" width="240">
 </p>
 
 ## 别人开的车不再站住不动或乱跳

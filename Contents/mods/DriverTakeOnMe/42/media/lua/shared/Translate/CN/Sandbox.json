@@ -1,5 +1,5 @@
 {
-    "Sandbox_DriverTakeOnMe": "Driver Take On Me",
+    "Sandbox_DriverTakeOnMe": "[Bugfix] Driver, Take On Me",
     "Sandbox_DriverTakeOnMe_Correct": "校正时钟",
     "Sandbox_DriverTakeOnMe_Correct_tooltip": "关闭时只测量并记录，不校正。",
     "Sandbox_DriverTakeOnMe_IntervalSeconds": "测量间隔（秒）",

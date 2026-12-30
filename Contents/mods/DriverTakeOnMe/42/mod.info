@@ -1,4 +1,4 @@
-name=Driver Take On Me
+name=[Bugfix] Driver, Take On Me
 id=DriverTakeOnMe
 description=Cars driven by others no longer stand still or jump: measures and corrects the clocks of the players' games. The server and every player need it.
 author=Stephen Zhang

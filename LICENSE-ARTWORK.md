@@ -1,6 +1,6 @@
 # Licence of the artwork
 
-The code and the texts of Driver Take On Me are under the MIT licence, see [LICENSE](LICENSE). **The artwork listed here is not.**
+The code and the texts of Driver, Take On Me are under the MIT licence, see [LICENSE](LICENSE). **The artwork listed here is not.**
 
 Copyright (c) 2026 Stephen Zhang. All rights reserved, except for what is allowed below.
 
@@ -22,10 +22,10 @@ For anything else, please ask first.
 The MIT licence lets you change the code and publish your own version. If you do, **use a logo, a poster and an icon of
 your own**, and not ones that could be mistaken for these.
 
-You may use the name Driver Take On Me in the name of your mod, as long as nobody could think that yours is an
+You may use the name Driver, Take On Me in the name of your mod, as long as nobody could think that yours is an
 official sequel or an official enhanced version of this mod.
 
-- Fine: "Driver Take On Me with Boats", "Driver Take On Me: French Translation".
-- Not fine: "Driver Take On Me 2", "Driver Take On Me Official", "Driver Take On Me Definitive Edition".
+- Fine: "Driver, Take On Me with Boats", "Driver, Take On Me: French Translation".
+- Not fine: "Driver, Take On Me 2", "Driver, Take On Me Official", "Driver, Take On Me Definitive Edition".
 
-If in doubt, say in the first lines of your description that your mod is not made by the author of Driver Take On Me.
+If in doubt, say in the first lines of your description that your mod is not made by the author of Driver, Take On Me.
