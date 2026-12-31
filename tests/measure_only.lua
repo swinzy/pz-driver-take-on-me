@@ -87,6 +87,7 @@ local function settings(on, isOn)
 		SandboxVars.DriverTakeOnMe.IntervalSeconds = 10
 		SandboxVars.DriverTakeOnMe.StableIntervalSeconds = 10
 		SandboxVars.DriverTakeOnMe.Correct = isOn
+		SandboxVars.DriverTakeOnMe.Log = true
 	end }
 end
 

@@ -1,4 +1,4 @@
--- A small difference is corrected only when no vehicle moves.
+-- The log is off by default: no lines, and the players' games report nothing. It can be switched on in the running game.
 local X, Y = 10592, 9900 -- the main road of Muldraugh
 local SPEED = 5 -- the car pulls to the right, so it must not get far
 local PHASE_MS = 5000
@@ -140,8 +140,61 @@ local function moves(step, expected)
 	return step
 end
 
+local RECORD = { on = "server", name = "record the log", run = function()
+	RideLogLines, RideCommands = {}, ""
+	local write = writeLog
+	writeLog = function(id, text)
+		if id == "DriverTakeOnMe" then RideLogLines[#RideLogLines + 1] = text end
+		write(id, text)
+	end
+	Events.OnClientCommand.Add(function(module, command)
+		if module == "DriverTakeOnMe" then RideCommands = RideCommands .. command .. " " end
+	end)
+end }
+
+local function drive(name, seconds)
+	return { on = "client1", name = name, timeout = seconds + 20, wait = function(t)
+		t.data.start = t.data.start or getTimestampMs()
+		return getTimestampMs() - t.data.start > seconds * 1000
+	end }
+end
+
+local function getOut(name, on)
+	return { on = on, name = name, timeout = 30,
+		wait = function(t)
+			local player, now = getPlayer(), getTimestampMs()
+			local vehicle = player:getVehicle()
+			if not vehicle then return true end
+			-- Others see the car stop a moment later than the driver.
+			if vehicle:isStopped() and now - (t.data.tried or 0) > 4000 then
+				t.data.tried = now
+				ISTimedActionQueue.add(ISExitVehicle:new(player))
+			end
+			return false
+		end,
+		check = function() return { x = getPlayer():getX(), y = getPlayer():getY() } end }
+end
+
+local function stopCar(name)
+	return { on = "client1", name = name, timeout = 20,
+		run = function() local vehicle = getPlayer():getVehicle() vehicle:setRegulator(false) vehicle:setRegulatorSpeed(0) vehicle:shutOff() end,
+		wait = function() return math.abs(getPlayer():getVehicle():getCurrentSpeedKmHour()) < 0.5 end }
+end
+
+local function theLog(name, check)
+	return { on = "server", name = name, check = function(t)
+		local text = table.concat(RideLogLines, "\n")
+		RideLogLines = {}
+		if check then check(t, text) end
+		return text
+	end, wait = function(t)
+		t.data.start = t.data.start or getTimestampMs()
+		return getTimestampMs() - t.data.start > 5000
+	end }
+end
+
 local steps = {
-	settings("client1", true), settings("client2", true), settings("server", true),
+	settings("client1", true), settings("client2", true), settings("server", true), RECORD,
 	{ on = "client1", name = "client1 in place", timeout = 60, run = function() moveTo(X + 3, Y) end,
 		wait = function() return getPlayer():getCurrentSquare() ~= nil end },
 	{ on = "client2", name = "client2 in place", timeout = 60, run = function() moveTo(X - 3, Y) end,
@@ -185,15 +238,38 @@ local steps = {
 		end },
 }
 
+local function has(t, text, pattern) t.ok(string.find(text, pattern) ~= nil, pattern .. " not found in: " .. text) end
+local function hasNot(t, text, pattern) t.ok(string.find(text, pattern) == nil, pattern .. " found in: " .. text) end
+
 for _, step in ipairs({
-	clock("set +150", "client2", 150),
-	pause("two measurements", "client2", 19000),
-	moves(watch("still driving"), true),
-	clockIs("not corrected while driving", "client2", 150, 1),
-	{ on = "client1", name = "stop", timeout = 20,
-		run = function() local vehicle = getPlayer():getVehicle() vehicle:setRegulator(false) vehicle:setRegulatorSpeed(0) vehicle:shutOff() end,
-		wait = function() return math.abs(getPlayer():getVehicle():getCurrentSpeedKmHour()) < 0.5 end },
-	corrected("corrected", "client2", 40, 40),
+	drive("ride", 12),
+	stopCar("stop"),
+	getOut("passenger out", "client2"),
+	theLog("off: nothing", function(t, text)
+		t.equal(text, "")
+		has(t, RideCommands, "ping")
+		for _, command in ipairs({ "report", "ride", "stuck" }) do hasNot(t, RideCommands, command) end
+	end),
+	-- The game does this everywhere at once when an admin changes the option.
+	{ on = "server", name = "log on server", run = function() SandboxVars.DriverTakeOnMe.Log = true end },
+	{ on = "client1", name = "log on client1", run = function() SandboxVars.DriverTakeOnMe.Log = true end },
+	{ on = "client2", name = "log on client2", run = function() SandboxVars.DriverTakeOnMe.Log = true end },
+	{ on = "client2", name = "gets in again", run = function(t) sit(t, 1) end, wait = function() return getPlayer():getVehicle() ~= nil end },
+	{ on = "client1", name = "drive again", timeout = 40,
+		run = function() getPlayer():getVehicle():engineDoRunning() end,
+		wait = function()
+			local vehicle = getPlayer():getVehicle()
+			vehicle:setRegulator(true)
+			vehicle:setRegulatorSpeed(SPEED)
+			return vehicle:getCurrentSpeedKmHour() > SPEED - 2
+		end },
+	drive("second ride", 12),
+	stopCar("stop again"),
+	getOut("passenger out again", "client2"),
+	theLog("on: clocks and rides", function(t, text)
+		has(t, text, "\" minutes=%d+ clock=")
+		has(t, text, "ride player=[^\n]* stuck=0 ")
+	end),
 }) do steps[#steps + 1] = step end
 
 return { clients = 2, mods = { "../Contents/mods/DriverTakeOnMe" }, steps = steps }

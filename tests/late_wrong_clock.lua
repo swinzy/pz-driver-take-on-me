@@ -6,6 +6,7 @@ local function settings(on)
 		SandboxVars.DriverTakeOnMe.IntervalSeconds = QUICK
 		SandboxVars.DriverTakeOnMe.StableIntervalSeconds = STABLE
 		SandboxVars.DriverTakeOnMe.Correct = true
+		SandboxVars.DriverTakeOnMe.Log = true -- the reports are counted
 	end }
 end
 

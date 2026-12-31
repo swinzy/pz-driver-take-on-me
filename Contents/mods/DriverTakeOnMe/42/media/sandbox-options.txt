@@ -8,6 +8,14 @@ option DriverTakeOnMe.Correct
 	translation = DriverTakeOnMe_Correct,
 }
 
+option DriverTakeOnMe.Log
+{
+	type = boolean,
+	default = false,
+	page = DriverTakeOnMe,
+	translation = DriverTakeOnMe_Log,
+}
+
 option DriverTakeOnMe.IntervalSeconds
 {
 	type = integer,

@@ -1,7 +1,9 @@
 {
     "Sandbox_DriverTakeOnMe": "[Bugfix] Driver, Take On Me",
     "Sandbox_DriverTakeOnMe_Correct": "校正时钟",
-    "Sandbox_DriverTakeOnMe_Correct_tooltip": "关闭时只测量并记录，不校正。",
+    "Sandbox_DriverTakeOnMe_Correct_tooltip": "关闭时不校正时钟。如果开着日志，仍会测量。",
+    "Sandbox_DriverTakeOnMe_Log": "写日志",
+    "Sandbox_DriverTakeOnMe_Log_tooltip": "在服务器上记录玩家的时钟偏差，以及谁和谁同车、是否看到车停住不动。",
     "Sandbox_DriverTakeOnMe_IntervalSeconds": "测量间隔（秒）",
     "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "玩家刚加入时，以及时钟不准时，每隔多久测量一次。",
     "Sandbox_DriverTakeOnMe_StableIntervalSeconds": "时钟稳定时的间隔（秒）",

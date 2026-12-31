@@ -1,7 +1,9 @@
 {
     "Sandbox_DriverTakeOnMe": "[Bugfix] Driver, Take On Me",
     "Sandbox_DriverTakeOnMe_Correct": "Correct the clocks",
-    "Sandbox_DriverTakeOnMe_Correct_tooltip": "Off: the clocks are only measured and logged.",
+    "Sandbox_DriverTakeOnMe_Correct_tooltip": "Off: the clocks stay as they are. With the log on they are still measured.",
+    "Sandbox_DriverTakeOnMe_Log": "Write a log",
+    "Sandbox_DriverTakeOnMe_Log_tooltip": "On the server: how far the players' clocks are off, and who rode with whom and saw the vehicle stand still.",
     "Sandbox_DriverTakeOnMe_IntervalSeconds": "Measuring interval (seconds)",
     "Sandbox_DriverTakeOnMe_IntervalSeconds_tooltip": "How often a player's clock is measured after joining, and while it is wrong.",
     "Sandbox_DriverTakeOnMe_StableIntervalSeconds": "Interval for stable clocks (seconds)",
